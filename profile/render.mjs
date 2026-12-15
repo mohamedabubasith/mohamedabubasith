@@ -348,10 +348,12 @@ await card('footer', 1280, 210, (T, t) => {
 });
 
 // ---------- README ----------
+// Direct raw links: GitHub's relative /raw/ links redirect there and drop ?v=, so browsers kept old copies.
+const RAW = `https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/main/profile/cards`;
 const pic = (name, alt, width, href) => {
   // ?v=<content hash>: a changed card gets a new link, so browsers never show an old cached copy.
   const v = m => crypto.createHash('sha1').update(fs.readFileSync(path.join(outDir, `${name}-${m}.svg`))).digest('hex').slice(0, 8);
-  const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${v('dark')}"><img src="profile/cards/${name}-light.svg?v=${v('light')}" alt="${esc(alt)}" width="${width}"></picture>`;
+  const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="${RAW}/${name}-dark.svg?v=${v('dark')}"><img src="${RAW}/${name}-light.svg?v=${v('light')}" alt="${esc(alt)}" width="${width}"></picture>`;
   return href ? `<a href="${esc(href)}">${img}</a>` : img;
 };
 const readme = `<!-- Built by profile/render.mjs from profile/config.json. Edit the config, not this file. -->

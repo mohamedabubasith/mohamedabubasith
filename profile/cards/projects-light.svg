@@ -9,7 +9,7 @@
 @keyframes drop{0%{opacity:0;transform:translateY(-60px)}4%{opacity:1;transform:translateY(0)}86%{opacity:1;transform:translateY(0)}92%,100%{opacity:0;transform:translateY(-60px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect x="1" y="1" width="1278" height="108" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
-<text x="40" y="52" font-size="20" font-weight="700" fill="#7A5E5A" text-anchor="start" class="t ">$ ls ~/projects</text><text x="40" y="84" font-size="18" font-weight="400" fill="#1E0B0C" text-anchor="start" class="t fade" style="animation-delay:0.20s">Four things I built. Each card opens the repo.</text>
+<rect x="1" y="1" width="1278" height="108" rx="16" fill="#FFF8E7" stroke="#F0DDB0" stroke-width="2"/>
+<text x="40" y="52" font-size="20" font-weight="700" fill="#7A6430" text-anchor="start" class="t ">$ ls ~/projects</text><text x="40" y="84" font-size="18" font-weight="400" fill="#2A1E05" text-anchor="start" class="t fade" style="animation-delay:0.20s">Four things I built. Each card opens the repo.</text>
 
 </svg>

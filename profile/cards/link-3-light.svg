@@ -9,7 +9,7 @@
 @keyframes drop{0%{opacity:0;transform:translateY(-60px)}4%{opacity:1;transform:translateY(0)}86%{opacity:1;transform:translateY(0)}92%,100%{opacity:0;transform:translateY(-60px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect x="1" y="1" width="298" height="94" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
-<g class="pop" style="animation-delay:0.40s"><path transform="translate(34 30) scale(1.5)" d="M4 4h16v16H4z M8 10v6 M8 7.2v.1 M12 16v-6 M12 12.5a2.5 2.5 0 0 1 5 0V16" fill="none" stroke="#E1141A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="58" font-size="22" font-weight="700" fill="#1E0B0C" text-anchor="start" class="t ">LinkedIn</text></g>
+<rect x="1" y="1" width="298" height="94" rx="16" fill="#FFF8E7" stroke="#F0DDB0" stroke-width="2"/>
+<g class="pop" style="animation-delay:0.40s"><path transform="translate(34 30) scale(1.5)" d="M4 4h16v16H4z M8 10v6 M8 7.2v.1 M12 16v-6 M12 12.5a2.5 2.5 0 0 1 5 0V16" fill="none" stroke="#E0A800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="58" font-size="22" font-weight="700" fill="#2A1E05" text-anchor="start" class="t ">LinkedIn</text></g>
 
 </svg>

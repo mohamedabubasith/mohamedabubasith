@@ -5,11 +5,11 @@
   "role": "Gen AI / Software Engineer",
   "location": "Chennai, India",
   "photo": {
-    "file": "avatar.webp",
-    "left": 172,
-    "top": 28,
-    "size": 330,
-    "grid": 96
+    "file": "avatar-zenitsu-cut.png",
+    "left": 0,
+    "top": 0,
+    "size": 1240,
+    "embed": true
   },
   "about": [
     {
@@ -114,5 +114,34 @@
       "icon": "gmail",
       "url": "mailto:mohamedabu.basith@gmail.com"
     }
-  ]
+  ],
+  "accent": "#E0A800",
+  "theme": {
+    "light": {
+      "card": "#FFF8E7",
+      "border": "#F0DDB0",
+      "text": "#2A1E05",
+      "sub": "#7A6430",
+      "lv": [
+        "#F5EBD3",
+        "#FBD97A",
+        "#F5B82E",
+        "#E0A800",
+        "#9A6200"
+      ]
+    },
+    "dark": {
+      "card": "#0E0C08",
+      "border": "#2A2414",
+      "text": "#FFF6DC",
+      "sub": "#B8A77A",
+      "lv": [
+        "#1C1910",
+        "#5C4708",
+        "#9A7300",
+        "#E0A800",
+        "#FFD54A"
+      ]
+    }
+  }
 }

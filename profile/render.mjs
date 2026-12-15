@@ -20,7 +20,8 @@ const THEMES = {
   light: { card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A', lv: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'] },
   dark: { card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B', lv: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'] },
 };
-const ACCENT = '#E1141A';
+if (cfg.theme) Object.assign(THEMES, cfg.theme);
+const ACCENT = cfg.accent || '#E1141A';
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const mix = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 const ramp = (stops, n) => [...Array(n)].map((_, i) => {
@@ -135,26 +136,56 @@ const ph = cfg.photo;
 const N = ph.grid || 96, LV = 12;
 const crop = { left: ph.left, top: ph.top, width: ph.size, height: ph.size };
 // Gentle: a median filter removes beard/skin noise, a mild local contrast keeps eyes and glasses readable.
-const { data: grey } = await sharp(path.join(dir, ph.file)).flatten({ background: '#ffffff' }).extract(crop).greyscale()
+// tone "max" (drawn art): brightness = the brightest colour channel, so dark line art stands out from flat colour fills.
+const base = () => sharp(path.join(dir, ph.file)).flatten({ background: '#ffffff' }).extract(crop);
+const toned = ph.tone === 'max'
+  ? await base().median(3).resize(N, N, { kernel: 'lanczos3' }).raw().toBuffer()
+      .then(b => Buffer.from([...Array(N * N)].map((_, i) => Math.max(b[i * 3], b[i * 3 + 1], b[i * 3 + 2]))))
+  : null;
+const { data: grey } = toned ? { data: toned } : await base().greyscale()
   .median(3).clahe({ width: 40, height: 40, maxSlope: 2 })
   .resize(N, N, { kernel: 'lanczos3' }).raw().toBuffer({ resolveWithObject: true });
 const { data: alpha } = await sharp(path.join(dir, ph.file)).extract(crop).resize(N, N).ensureAlpha().extractChannel(3)
   .raw().toBuffer({ resolveWithObject: true });
 let cells = [...grey].map((v, i) => (alpha[i] < 110 ? null : v / 255));
+// Optional: blank out squares whose colour is close to the picture's plain background (sampled at its top-left corner).
+const { data: rgb } = await sharp(path.join(dir, ph.file)).flatten({ background: '#ffffff' }).extract(crop)
+  .median(3).resize(N, N, { kernel: 'lanczos3' }).raw().toBuffer({ resolveWithObject: true });
+if (ph.keyBackground) {
+  // also any extra flat colours to drop (e.g. big title letters behind the subject): "keyColors": [["#faa70b", 40], ...]
+  const keys = [[[rgb[0], rgb[1], rgb[2]], ph.keyTolerance || 60],
+    ...(ph.keyColors || []).map(([c, t]) => [[1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)), t])];
+  cells = cells.map((v, i) => (keys.some(([c, t]) => Math.hypot(rgb[i * 3] - c[0], rgb[i * 3 + 1] - c[1], rgb[i * 3 + 2] - c[2]) < t) ? null : v));
+}
 // Stretch the face's own range to full contrast (2nd to 98th percentile), so eyes, glasses and beard read.
 const ls = cells.filter(v => v !== null).sort((a, b) => a - b);
 const lo = ls[Math.floor(ls.length * 0.02)], hi = ls[Math.floor(ls.length * 0.98)];
 cells = cells.map(v => (v === null ? null : Math.min(1, Math.max(0, (v - lo) / (hi - lo || 1)))));
+const photoJpeg = ph.embed ? (await sharp(path.join(dir, ph.file)).extract(crop).resize(736, 736).webp({ quality: 82, alphaQuality: 90 }).toBuffer()).toString('base64') : '';
 await card('header', 1280, 420, (T, t, mode) => {
   const shades = ramp(mode === 'light' ? ['#F6E4DE', ...T.lv.slice(1), '#3A0507'] : ['#2A1112', ...T.lv.slice(1), '#FFB3B0'], LV);
   let s = '';
   const area = 368, cell = area / N, size = cell * 0.84, ox = 40, oy = 26;
+  if (ph.embed) {
+    // "embed": the real picture, sharp; square tiles pop in as a mask, so it still builds up pixel by pixel.
+    const G = 24, c = area / G;
+    let m = '';
+    for (let i = 0; i < G * G; i++) m += sq(ox + (i % G) * c, oy + Math.floor(i / G) * c, c + 0.6, '#fff', 'pop', ((i % G) + Math.floor(i / G)) * (2.2 / (2 * G)), 0);
+    return s + `<defs><mask id="tiles">${m}</mask><clipPath id="round"><rect x="${ox}" y="${oy}" width="${area}" height="${area}" rx="14"/></clipPath></defs>`
+      + `<g clip-path="url(#round)"><image href="data:image/webp;base64,${photoJpeg}" x="${ox}" y="${oy}" width="${area}" height="${area}" mask="url(#tiles)"/></g>` + rest(T, t, mode);
+  }
   cells.forEach((lum, i) => {
     const x = ox + (i % N) * cell, y = oy + Math.floor(i / N) * cell;
     if (lum === null) { s += sq(x, y, size, T.lv[0], '', undefined, 1); return; }
     const level = 1 + Math.round((mode === 'light' ? 1 - lum : lum ** 1.1) * (LV - 2));
-    s += sq(x, y, size, shades[level], 'pop', ((i % N) + Math.floor(i / N)) * (2.6 / (2 * N)), 1);
+    // colour "image": each square keeps the picture's own colour (clearer for drawn art); otherwise accent shades.
+    const fill = ph.color === 'image' ? '#' + [0, 1, 2].map(k => rgb[i * 3 + k].toString(16).padStart(2, '0')).join('') : shades[level];
+    s += sq(x, y, size, fill, 'pop', ((i % N) + Math.floor(i / N)) * (2.6 / (2 * N)), 1);
   });
+  return s + rest(T, t, mode);
+});
+function rest(T, t, mode) {
+  let s = '';
   // name: random contribution graph, then the letters light up left to right, then a soft light sweeps across
   const letters = cfg.name.toUpperCase().split('');
   const cols = letters.length * 6 - 1, gx = 470, gy = 60, gc = Math.min(22, Math.floor(760 / (cols + 2))), gs = gc - 4;
@@ -176,7 +207,7 @@ await card('header', 1280, 420, (T, t, mode) => {
   s += t(gx, ty, cfg.role, { size: 30, weight: 700, cls: 'fade', delay: 1.2 });
   s += t(gx, ty + 44, `${cfg.location}  ·  github.com/${cfg.username}`, { size: 20, fill: T.sub, cls: 'fade', delay: 1.5 });
   return s;
-});
+}
 
 // ---------- 2. about (git log --graph) ----------
 const shortHash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(16).padStart(8, '0').slice(0, 7); };

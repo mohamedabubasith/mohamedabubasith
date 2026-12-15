@@ -1,0 +1,118 @@
+{
+  "username": "mohamedabubasith",
+  "name": "ABU",
+  "fullName": "Mohamed Abu Basith",
+  "role": "Gen AI / Software Engineer",
+  "location": "Chennai, India",
+  "photo": {
+    "file": "avatar.webp",
+    "left": 172,
+    "top": 28,
+    "size": 330,
+    "grid": 96
+  },
+  "about": [
+    {
+      "message": "building agent tools and Claude Code plugins",
+      "date": "today"
+    },
+    {
+      "message": "shipped a multi-channel YouTube MCP server",
+      "date": "this week"
+    },
+    {
+      "message": "fine-tuned a PII detection model (EN, DE, AR)",
+      "date": "2026"
+    },
+    {
+      "message": "real-time voice agent deployed on AWS",
+      "date": "2025"
+    },
+    {
+      "message": "started as a native Android developer",
+      "date": "2021"
+    }
+  ],
+  "stack": [
+    "Python",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "FastAPI",
+    "AWS",
+    "Docker",
+    "PostgreSQL",
+    "Redis",
+    "Three.js",
+    "n8n",
+    "Claude",
+    "Hugging Face",
+    "LangChain",
+    "GitHub Actions"
+  ],
+  "projects": [
+    {
+      "name": "multi-channel-youtube-mcp",
+      "url": "https://github.com/mohamedabubasith/multi-channel-youtube-mcp",
+      "description": "One MCP server to run many YouTube channels from Claude, Codex or Gemini.",
+      "language": "Python",
+      "tags": [
+        "MCP",
+        "YouTube API"
+      ]
+    },
+    {
+      "name": "multi-channel-meta-mcp",
+      "url": "https://github.com/mohamedabubasith/multi-channel-meta-mcp",
+      "description": "MCP server and REST API to publish to many Facebook Pages and Instagram accounts.",
+      "language": "Python",
+      "tags": [
+        "MCP",
+        "Instagram"
+      ]
+    },
+    {
+      "name": "basivo-factory",
+      "url": "https://github.com/mohamedabubasith/basivo-factory",
+      "description": "From ticket to shipped code with Claude Code and Codex, on CI runners.",
+      "language": "TypeScript",
+      "tags": [
+        "agents",
+        "CI"
+      ]
+    },
+    {
+      "name": "basivo-review",
+      "url": "https://github.com/mohamedabubasith/basivo-review",
+      "description": "Reviews pull and merge requests: find, verify, then post inline comments.",
+      "language": "JavaScript",
+      "tags": [
+        "code review",
+        "Claude Code"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://instagram.com/dusky_boy_abu"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/mohamedabubasith"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/mohamedabubasith"
+    },
+    {
+      "label": "Email",
+      "icon": "gmail",
+      "url": "mailto:mohamedabu.basith@gmail.com"
+    }
+  ]
+}

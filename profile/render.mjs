@@ -171,8 +171,8 @@ await card('header', 1280, 420, (T, t, mode) => {
     // "embed": the real picture, sharp; square tiles pop in as a mask, so it still builds up pixel by pixel.
     const G = 24, c = area / G;
     let m = '';
-    for (let i = 0; i < G * G; i++) m += sq(ox + (i % G) * c, oy + Math.floor(i / G) * c, c + 0.6, '#fff', 'pop', ((i % G) + Math.floor(i / G)) * (2.2 / (2 * G)), 0);
-    return s + `<defs><mask id="tiles">${m}</mask><clipPath id="round"><rect x="${ox}" y="${oy}" width="${area}" height="${area}" rx="14"/></clipPath></defs>`
+    for (let i = 0; i < G * G; i++) m += sq(ox + (i % G) * c, oy + Math.floor(i / G) * c, c + 2, '#fff', 'pop', ((i % G) + Math.floor(i / G)) * (2.2 / (2 * G)), 0);
+    return s + `<defs><mask id="tiles" style="shape-rendering:crispEdges">${m}</mask><clipPath id="round"><rect x="${ox}" y="${oy}" width="${area}" height="${area}" rx="14"/></clipPath></defs>`
       + `<g clip-path="url(#round)"><image href="data:image/webp;base64,${photoJpeg}" x="${ox}" y="${oy}" width="${area}" height="${area}" mask="url(#tiles)"/></g>` + rest(T, t, mode);
   }
   cells.forEach((lum, i) => {

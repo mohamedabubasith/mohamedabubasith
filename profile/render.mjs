@@ -275,8 +275,8 @@ await card('streak', 1280, 330, (T, t) => {
   const st = (y, big, label, sub, d) => t(X, y, big, { size: 40, weight: 700, cls: 'fade', delay: d }) +
     t(X, y + 26, label, { size: 16, weight: 700, fill: ACCENT, cls: 'fade', delay: d }) + (sub ? t(X, y + 48, sub, { size: 14, fill: T.sub, cls: 'fade', delay: d }) : '');
   s += st(110, data.totalContributions.toLocaleString('en-US'), 'contributions, last year', '', 0.2);
-  s += st(190, `${cur} days`, 'current streak', '', 0.5);
-  s += st(260, `${longest.len} days`, 'longest streak', longest.len ? `${fmt(days[longest.start].date)} - ${fmt(days[longest.start + longest.len - 1].date)}` : '', 0.8);
+  s += st(190, `${cur} day${cur === 1 ? "" : "s"}`, 'current streak', '', 0.5);
+  s += st(260, `${longest.len} day${longest.len === 1 ? "" : "s"}`, 'longest streak', longest.len ? `${fmt(days[longest.start].date)} - ${fmt(days[longest.start + longest.len - 1].date)}` : '', 0.8);
   return s;
 });
 function mode2acc(T) { return T.lv[3]; }

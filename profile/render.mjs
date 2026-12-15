@@ -1,6 +1,7 @@
 // Draws every profile card twice (light + dark) into profile/cards/ and writes README.md.
 // Cards are plain SVG with CSS keyframe animation only (GitHub shows README images with no JavaScript).
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
 import subsetFont from 'subset-font';
@@ -348,7 +349,9 @@ await card('footer', 1280, 210, (T, t) => {
 
 // ---------- README ----------
 const pic = (name, alt, width, href) => {
-  const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" alt="${esc(alt)}" width="${width}"></picture>`;
+  // ?v=<content hash>: a changed card gets a new link, so browsers never show an old cached copy.
+  const v = m => crypto.createHash('sha1').update(fs.readFileSync(path.join(outDir, `${name}-${m}.svg`))).digest('hex').slice(0, 8);
+  const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${v('dark')}"><img src="profile/cards/${name}-light.svg?v=${v('light')}" alt="${esc(alt)}" width="${width}"></picture>`;
   return href ? `<a href="${esc(href)}">${img}</a>` : img;
 };
 const readme = `<!-- Built by profile/render.mjs from profile/config.json. Edit the config, not this file. -->
